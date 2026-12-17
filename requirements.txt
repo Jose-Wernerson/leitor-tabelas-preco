@@ -5,3 +5,7 @@ pytesseract
 Pillow
 openpyxl
 pytest
+fastapi
+uvicorn
+python-multipart
+httpx

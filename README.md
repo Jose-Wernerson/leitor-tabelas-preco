@@ -41,6 +41,31 @@ python -m pytest -s
 
 Para trocar o modelo: `export MODELO_IA=claude-sonnet-5-5`.
 
+## API (para o n8n chamar)
+
+```bash
+API_TOKEN=um-segredo uvicorn api:app --port 8000
+
+# ou com Docker
+docker build -t leitor-precos .
+docker run -p 8000:8000 -e API_TOKEN=um-segredo -e ANTHROPIC_API_KEY leitor-precos
+```
+
+| Rota | Recebe | Devolve |
+|---|---|---|
+| `POST /extrair` | `pdf` (e `leitura`, opcional) | planilha |
+| `POST /publicar` | `planilha` conferida | CSV, ou 409 com as pendências |
+
+As duas exigem o cabeçalho `X-API-Token`. Documentação interativa em `/docs`.
+
+## Simulador de ERP
+
+Mostra o destino do CSV: código interno (de-para), histórico de preços e consulta por data. Só para demonstração, sem login.
+
+```bash
+uvicorn erp.app:app --port 8001
+```
+
 ## Resultado no PDF de exemplo
 
 - 104 valores lidos: 100 preços, 2 "sob consulta" e 2 traços (combinação não oferecida).

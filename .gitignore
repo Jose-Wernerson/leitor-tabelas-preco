@@ -4,3 +4,4 @@ __pycache__/
 *_api.json
 saida/*.csv
 tabela_27_precos.xlsx
+erp/erp.db
