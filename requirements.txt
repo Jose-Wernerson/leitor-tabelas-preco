@@ -1,0 +1,7 @@
+anthropic>=0.80
+pdfplumber
+pypdfium2
+pytesseract
+Pillow
+openpyxl
+pytest

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.env
+*_api.json
+saida/*.csv
+tabela_27_precos.xlsx
